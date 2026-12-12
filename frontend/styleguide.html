@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fino. · Guia de estilo</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="app">
+    <aside class="sidebar">
+      <p class="sidebar__brand">fino.<span>Seu dinheiro, mais leve.</span></p>
+      <nav class="sidebar__nav" aria-label="Principal">
+        <a class="nav-link" href="#">Visão geral</a>
+        <a class="nav-link" href="#" aria-current="page">Despesas</a>
+        <a class="nav-link" href="#">Recomendações</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="conteudo">
+      <header class="page-header">
+        <p class="eyebrow">Espaço pessoal / Despesas</p>
+        <h1>Cada gasto no seu lugar.</h1>
+        <p class="muted">Registre suas despesas e mantenha tudo sob controle.</p>
+      </header>
+
+      <section class="stats" aria-label="Resumo do mês">
+        <article class="card">
+          <p class="muted small">Despesas no mês</p>
+          <p class="stat__value">R$ 4.280,00</p>
+          <p class="muted small">32 lançamentos (exemplo)</p>
+        </article>
+        <article class="card">
+          <p class="muted small">Registrado hoje</p>
+          <p class="stat__value">R$ 186,50</p>
+          <p class="muted small">3 lançamentos (exemplo)</p>
+        </article>
+        <article class="card">
+          <p class="muted small">Categoria em destaque</p>
+          <p class="stat__value">Alimentação</p>
+          <p class="muted small">42% das despesas (exemplo)</p>
+        </article>
+      </section>
+
+      <div class="split">
+        <section class="card" aria-labelledby="titulo-form">
+          <h2 id="titulo-form">Nova despesa</h2>
+          <form class="form">
+            <div class="field">
+              <label class="field__label" for="descricao">Descrição</label>
+              <input class="input" id="descricao" name="descricao" type="text"
+                     placeholder="Ex.: Compra no supermercado" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="valor">Valor da despesa</label>
+              <div class="money">
+                <span class="money__prefix" aria-hidden="true">R$</span>
+                <input class="money__input" id="valor" name="valor" type="text"
+                       inputmode="decimal" placeholder="0,00" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="categoria">Categoria</label>
+              <select class="input" id="categoria" name="categoria">
+                <option value="">Selecione uma categoria</option>
+                <option>Alimentação</option>
+                <option>Moradia</option>
+                <option>Transporte</option>
+                <option>Saúde</option>
+                <option>Outros</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="data">Data</label>
+                <input class="input" id="data" name="data" type="date">
+              </div>
+              <div class="field">
+                <label class="field__label" for="hora">Hora</label>
+                <input class="input" id="hora" name="hora" type="time">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="pagamento">Forma de pagamento</label>
+              <select class="input" id="pagamento" name="pagamento">
+                <option value="">Selecione uma forma</option>
+                <option>Pix</option>
+                <option>Dinheiro</option>
+                <option>Cartão de débito</option>
+                <option>Cartão de crédito</option>
+              </select>
+            </div>
+
+            <button class="btn btn--primary" type="submit">Salvar despesa</button>
+          </form>
+        </section>
+
+        <section class="card expenses-card" aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista">Suas despesas</h2>
+          <ul>
+            <li class="expense">
+              <span class="expense__when"><time datetime="2026-11-22T14:32">22 nov, 14:32</time></span>
+              <span class="expense__desc">Supermercado</span>
+              <span class="badge badge--food">Alimentação</span>
+              <strong class="expense__amount">R$ 148,90</strong>
+            </li>
+            <li class="expense">
+              <span class="expense__when"><time datetime="2026-11-22T07:40">22 nov, 07:40</time></span>
+              <span class="expense__desc">Transporte por app</span>
+              <span class="badge badge--transport">Transporte</span>
+              <strong class="expense__amount">R$ 19,00</strong>
+            </li>
+            <li class="expense">
+              <span class="expense__when"><time datetime="2026-11-21T18:20">21 nov, 18:20</time></span>
+              <span class="expense__desc">Farmácia</span>
+              <span class="badge badge--health">Saúde</span>
+              <strong class="expense__amount">R$ 56,90</strong>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
