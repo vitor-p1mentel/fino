@@ -2,8 +2,6 @@ import uuid
 
 import pytest
 
-from app.config import settings
-
 
 def payload(**overrides):
     base = {
@@ -102,6 +100,5 @@ def test_usuario_nao_acessa_lancamento_de_outro(as_user, make_user):
     assert as_user(dona).get(url).status_code == 200
 
 
-def test_sem_usuario_configurado_a_api_recusa(client, monkeypatch):
-    monkeypatch.setattr(settings, "dev_user_id", None)
+def test_sem_login_a_api_recusa(client):
     assert client.get("/transactions").status_code == 401

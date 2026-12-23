@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from app.config import settings
-from app.routers import categories, transactions
+from app.routers import auth, categories, transactions
 
 is_dev = settings.app_env == "development"
 
@@ -15,6 +15,7 @@ app = FastAPI(
 
 app.include_router(categories.router)
 app.include_router(transactions.router)
+app.include_router(auth.router)
 
 
 @app.get("/health")

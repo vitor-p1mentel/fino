@@ -2,7 +2,15 @@ import uuid
 from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    StringConstraints,
+    field_validator,
+)
 
 PaymentMethod = Literal["pix", "cash", "debit", "credit"]
 Description = Annotated[
@@ -45,3 +53,40 @@ class CategoryOut(BaseModel):
     slug: str
     name: str
     kind: str
+
+DisplayName = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)
+]
+
+
+class RegisterIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+    password: Annotated[str, Field(min_length=12, max_length=128)]
+    display_name: DisplayName | None = None
+
+    @field_validator("email")
+    @classmethod
+    def email_em_minusculas(cls, value: str) -> str:
+        return value.lower()
+
+
+class LoginIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+    password: Annotated[str, Field(min_length=1, max_length=128)]
+
+    @field_validator("email")
+    @classmethod
+    def email_em_minusculas(cls, value: str) -> str:
+        return value.lower()
+
+
+class UserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    email: str
+    display_name: str | None

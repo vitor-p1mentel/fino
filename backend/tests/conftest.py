@@ -21,6 +21,8 @@ if not (make_url(settings.test_database_url).database or "").endswith("_test"):
 # A partir daqui, o app inteiro passa a usar o banco de testes.
 # Os módulos do app só são importados depois disto (dentro das fixtures).
 settings.database_url = settings.test_database_url
+settings.cookie_secure = False  # o cliente de teste usa http
+settings.registration_open = True
 
 
 @pytest.fixture(scope="session", autouse=True)
